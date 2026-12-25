@@ -2,6 +2,7 @@ import { Outlet } from "react-router";
 import type { Route } from "./+types/layout.app";
 import { Sidebar } from "~/components/sidebar";
 import { DevUI } from "~/components/dev-ui";
+import { PrototypeNotifications } from "~/components/prototype-notifications";
 import { Toaster } from "sonner";
 import { getCurrentUserId, getDevCountry } from "~/lib/session";
 import { getCountryTierInfo, COUNTRIES } from "~/lib/ppp";
@@ -244,6 +245,14 @@ export default function AppLayout({ loaderData }: Route.ComponentProps) {
         countryTierInfo={countryTierInfo}
         countries={countries}
       />
+      {currentUser && (
+        <PrototypeNotifications
+          key={currentUser.id}
+          role={currentUser.role as "student" | "instructor" | "admin"}
+          isTeamAdmin={userIsTeamAdmin}
+          userName={currentUser.name}
+        />
+      )}
       <Toaster position="bottom-right" richColors closeButton />
     </div>
   );
