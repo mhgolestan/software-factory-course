@@ -7,6 +7,7 @@ import {
 
 export default [
   index("routes/home.tsx"),
+  route("prototype/knock-ssr", "routes/prototype.knock-ssr.tsx"),
   layout("routes/layout.app.tsx", [
     route("dashboard", "routes/dashboard.tsx"),
     route("courses", "routes/courses.tsx"),
